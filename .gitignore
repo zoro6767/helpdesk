@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# База данных (тестовая БД пересоздаётся скриптом)
+*.db
+*.sqlite3
+instance/
+
+# IDE и ОС
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Логи и временные файлы
+*.log
+*.tmp
