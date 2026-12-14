@@ -6,12 +6,21 @@
 from flask import Flask, jsonify, send_from_directory
 
 from .config import Config
+from .db import close_db, init_db_if_empty
 
 
 def create_app(config_class=Config):
     """Фабрика приложения: создаёт и настраивает экземпляр Flask."""
     app = Flask(__name__, static_folder="../static", static_url_path="")
     app.config.from_object(config_class)
+    app.json.ensure_ascii = False  # русские тексты в JSON без \uXXXX
+
+    # Тестовая БД: создаётся из seed при первом запуске
+    init_db_if_empty(app)
+    app.teardown_appcontext(close_db)
+
+    from .api import register_api
+    register_api(app)
 
     @app.get("/")
     def index():
