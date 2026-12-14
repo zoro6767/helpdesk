@@ -14,4 +14,3 @@ class Config:
     )
     # Тестовые данные для первоначального заполнения БД.
     SEED_PATH = os.path.join(BASE_DIR, "seed", "seed.json")
-    JSON_AS_ASCII = False
