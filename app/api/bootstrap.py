@@ -36,6 +36,7 @@ def _queue_row(r):
 def _history_row(r, kb_used):
     return {
         "id": r["id"],
+        "state": r["state"],
         "employeeId": r["employee_id"],
         "phone": r["phone"],
         "reason": r["reason"],
