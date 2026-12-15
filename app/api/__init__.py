@@ -30,5 +30,6 @@ def body():
 def register_api(app):
     """Подключает модули API и регистрирует blueprint."""
     from . import bootstrap  # noqa: F401  (регистрирует маршруты на api_bp)
+    from . import calls  # noqa: F401
 
     app.register_blueprint(api_bp)
