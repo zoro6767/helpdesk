@@ -46,8 +46,9 @@ CREATE TABLE tickets (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     employee_id TEXT NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
     date        TEXT,
+    number      TEXT,                          -- номер заявки SD…
     topic       TEXT,
-    status      TEXT,
+    state       TEXT,                          -- closed | open
     operator    TEXT
 );
 

@@ -30,8 +30,9 @@ erDiagram
         int id PK
         text employee_id FK
         text date
+        text number "номер заявки SD…"
         text topic
-        text status
+        text state "closed | open"
         text operator
     }
     WORKPLACES {
