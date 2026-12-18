@@ -15,16 +15,34 @@
     loadScript("js/app.js");
   }
 
+  function useDemoData() {
+    if (window.__DEMO_FALLBACK__) return;
+    window.__DEMO_FALLBACK__ = true;
+    loadScript("js/data.js", startApp);
+  }
+
+  /* Статическое открытие файла (file://) — сразу демо-данные, без API. */
+  if (window.location.protocol === "file:") {
+    useDemoData();
+    return;
+  }
+
+  /* Если сервер «висит» дольше 3 секунд — тоже уходим в демо-режим. */
+  var timer = window.setTimeout(useDemoData, 3000);
+
   fetch("/api/bootstrap", { headers: { Accept: "application/json" } })
     .then(function (resp) {
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       return resp.json();
     })
     .then(function (data) {
+      if (window.__DEMO_FALLBACK__) return; /* демо уже подключился */
+      window.clearTimeout(timer);
       window.DATA = data;
       startApp();
     })
     .catch(function () {
-      loadScript("js/data.js", startApp);
+      window.clearTimeout(timer);
+      useDemoData();
     });
 })();
