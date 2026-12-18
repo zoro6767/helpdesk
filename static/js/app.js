@@ -1763,6 +1763,7 @@
     if (!article) return;
     state.kbViews[id] = (state.kbViews[id] || 0) + 1;
     persist();
+    if (window.API) window.API.articleViewed(id);
     state.modal = "article";
     state.articleId = id;
     renderModal();
@@ -1829,6 +1830,7 @@
       startedAt: Date.now()
     });
     pushDutyEvent("call", "Анна Соколова приняла входящий", emp ? emp.name + " · " + emp.company : call.phone);
+    if (window.API) window.API.callStarted(call);
     render();
     addToast({
       kind: "success",
@@ -1876,6 +1878,7 @@
 
     state.history.unshift(record);
     persist();
+    if (window.API) window.API.callFinished(call, record);
     state.active = null;
     state.modal = null;
     state.articleId = null;
@@ -1930,6 +1933,7 @@
       kbUsed: []
     });
     persist();
+    if (window.API) window.API.callTransferred(call, target);
     state.modal = null;
     state.transferTo = null;
     state.transferCallId = null;
@@ -1981,6 +1985,7 @@
     };
 
     state.queue.push(call);
+    if (window.API) window.API.callCreated(call);
 
     if (state.view === "queue" && !state.selectedId) state.selectedId = call.id;
 
@@ -2020,14 +2025,16 @@
   }
 
   function pushDutyEvent(kind, title, note) {
-    state.dutyEvents.unshift({
+    const event = {
       id: "ev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
       at: Date.now(),
       kind: kind,
       title: title,
       note: note || ""
-    });
+    };
+    state.dutyEvents.unshift(event);
     if (state.dutyEvents.length > 40) state.dutyEvents.length = 40;
+    if (window.API) window.API.logEvent(event);
   }
 
   function syncSelfOperator(status, current, reason) {
@@ -2050,6 +2057,7 @@
     op.status = "pause";
     op.statusSince = Date.now();
     op.statusReason = reason;
+    if (window.API) window.API.operatorStatus(op);
     if (op.self) state.status = "break";
     pushDutyEvent("pause", "Пауза: " + op.name, reason);
     state.pauseTargetId = null;
@@ -2066,6 +2074,7 @@
     op.statusSince = Date.now();
     op.statusReason = "";
     op.current = null;
+    if (window.API) window.API.operatorStatus(op);
     if (op.self) state.status = "ready";
     pushDutyEvent("online", "Возврат на линию: " + op.name, op.line);
     render();
@@ -2109,6 +2118,7 @@
     state.selectedId = state.queue.length ? sortedQueue()[0].id : null;
     syncSelfOperator("busy", { caller: emp.name, topic: "Исходящий звонок", direction: "outgoing", startedAt: Date.now() });
     pushDutyEvent("call", "Исходящий звонок: Анна Соколова", emp.name + " · " + call.phone);
+    if (window.API) window.API.outgoingStarted(call);
     render();
     addToast({ kind: "success", title: "Исходящий звонок", text: emp.name + " · " + (matches.length ? emp.phone : number), duration: 4200 });
   }
