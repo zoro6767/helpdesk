@@ -69,10 +69,10 @@ def bootstrap():
             "vpn": r["vpn"], "lastSeen": r["last_seen"],
             "vip": bool(r["vip"]),
             "tickets": [
-                {"date": t["date"], "topic": t["topic"],
-                 "status": t["status"], "operator": t["operator"]}
+                {"date": t["date"], "number": t["number"], "topic": t["topic"],
+                 "state": t["state"], "operator": t["operator"]}
                 for t in db.execute(
-                    "SELECT date, topic, status, operator FROM tickets"
+                    "SELECT date, number, topic, state, operator FROM tickets"
                     " WHERE employee_id = ? ORDER BY id", (r["id"],))
             ],
         })

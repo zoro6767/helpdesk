@@ -25,8 +25,8 @@ def _employee_rows(e):
         1 if e.get("vip") else 0,
     )
     for t in e.get("tickets", []):
-        yield ("TICKET", e["id"], t.get("date", ""), t.get("topic", ""),
-               t.get("status", ""), t.get("operator", ""))
+        yield ("TICKET", e["id"], t.get("date", ""), t.get("number", ""),
+               t.get("topic", ""), t.get("state", ""), t.get("operator", ""))
 
 
 def seed_database(conn, seed_path=None):
@@ -58,8 +58,8 @@ def seed_database(conn, seed_path=None):
         employees,
     )
     cur.executemany(
-        "INSERT INTO tickets (employee_id, date, topic, status, operator)"
-        " VALUES (?,?,?,?,?)",
+        "INSERT INTO tickets (employee_id, date, number, topic, state, operator)"
+        " VALUES (?,?,?,?,?,?)",
         tickets,
     )
 
