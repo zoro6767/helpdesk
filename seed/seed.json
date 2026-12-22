@@ -546,7 +546,7 @@
    "category": "VPN и доступ",
    "priority": "high",
    "channel": "телефон",
-   "waitingSince": 1796901168265,
+   "waitingSince": 1796902173537,
    "attempts": 2
   },
   {
@@ -559,7 +559,7 @@
    "channel": "телефон",
    "unknown": true,
    "workplaceMissing": true,
-   "waitingSince": 1796900960265,
+   "waitingSince": 1796901965537,
    "attempts": 1
   },
   {
@@ -570,7 +570,7 @@
    "category": "1С",
    "priority": "high",
    "channel": "телефон",
-   "waitingSince": 1796900755265,
+   "waitingSince": 1796901760537,
    "attempts": 1
   },
   {
@@ -582,7 +582,7 @@
    "priority": "low",
    "channel": "телефон",
    "workplaceMissing": true,
-   "waitingSince": 1796900610265,
+   "waitingSince": 1796901615537,
    "attempts": 1
   }
  ],
@@ -873,7 +873,7 @@
    "line": "1 линия",
    "self": true,
    "status": "online",
-   "statusSince": 1796901060266,
+   "statusSince": 1796902065537,
    "statusReason": "",
    "callsToday": 14,
    "rating": 4.8,
@@ -885,7 +885,7 @@
    "name": "Дмитрий Орлов",
    "line": "2 линия · Сеть и VPN",
    "status": "busy",
-   "statusSince": 1796900940266,
+   "statusSince": 1796901945537,
    "statusReason": "",
    "callsToday": 9,
    "rating": 4.5,
@@ -894,7 +894,7 @@
     "caller": "Иванова Мария Сергеевна",
     "topic": "VPN — ошибка 809",
     "direction": "incoming",
-    "startedAt": 1796900940266
+    "startedAt": 1796901945537
    }
   },
   {
@@ -902,7 +902,7 @@
    "name": "Марина Белова",
    "line": "2 линия · 1С",
    "status": "busy",
-   "statusSince": 1796901240266,
+   "statusSince": 1796902245537,
    "statusReason": "",
    "callsToday": 11,
    "rating": 4.7,
@@ -911,7 +911,7 @@
     "caller": "Смирнова Ольга Викторовна",
     "topic": "1С — файл лицензии",
     "direction": "incoming",
-    "startedAt": 1796901240266
+    "startedAt": 1796902245537
    }
   },
   {
@@ -919,7 +919,7 @@
    "name": "Сергей Гусев",
    "line": "2 линия · Оборудование",
    "status": "online",
-   "statusSince": 1796901300266,
+   "statusSince": 1796902305537,
    "statusReason": "",
    "callsToday": 7,
    "rating": 4.2,
@@ -931,7 +931,7 @@
    "name": "Ольга Ким",
    "line": "2 линия · ИБ",
    "status": "pause",
-   "statusSince": 1796900700266,
+   "statusSince": 1796901705537,
    "statusReason": "Обед",
    "callsToday": 6,
    "rating": 4.9,
@@ -943,7 +943,7 @@
    "name": "Павел Ермаков",
    "line": "1 линия",
    "status": "busy",
-   "statusSince": 1796901120266,
+   "statusSince": 1796902125537,
    "statusReason": "",
    "callsToday": 16,
    "rating": 4.4,
@@ -952,7 +952,7 @@
     "caller": "Петров Алексей Николаевич",
     "topic": "Почта — внешние адреса",
     "direction": "incoming",
-    "startedAt": 1796901120266
+    "startedAt": 1796902125537
    }
   },
   {
@@ -960,7 +960,7 @@
    "name": "Елена Титова",
    "line": "1 линия",
    "status": "online",
-   "statusSince": 1796901360266,
+   "statusSince": 1796902365537,
    "statusReason": "",
    "callsToday": 12,
    "rating": 4.6,
@@ -972,7 +972,7 @@
    "name": "Игорь Савельев",
    "line": "1 линия",
    "status": "offline",
-   "statusSince": 1796894220266,
+   "statusSince": 1796895225537,
    "statusReason": "Смена завершена",
    "callsToday": 4,
    "rating": 4.1,
@@ -1332,6 +1332,140 @@
    "label": "17",
    "incoming": 2,
    "outgoing": 1
+  }
+ ],
+ "requests": [
+  {
+   "id": "REQ-1036",
+   "type": "incident",
+   "title": "Не работает сканер в приёмной",
+   "description": "Сканирование невозможно, документы не оцифровываются. Просят временное устройство.",
+   "caller": "Секретариат, каб. 105",
+   "assignee": "Ольга Ким",
+   "state": "work",
+   "overdue": true,
+   "due": "просрочено на 2 ч 40 мин"
+  },
+  {
+   "id": "REQ-1040",
+   "type": "incident",
+   "title": "Не загружается 1С на рабочем ПК",
+   "description": "Ошибка подключения к серверу терминализации. Абонент VIP, повторное обращение.",
+   "caller": "Иванова М. С. (VIP)",
+   "assignee": "Дмитрий Волков",
+   "state": "work",
+   "overdue": true,
+   "due": "просрочено на 40 мин"
+  },
+  {
+   "id": "REQ-1041",
+   "type": "incident",
+   "title": "1С: не открывается база",
+   "description": "База «Зарплата и кадры» не открывается, ошибка блокировок.",
+   "caller": "Кузнецов Д. А.",
+   "assignee": "Павел Ермаков",
+   "state": "work",
+   "overdue": false,
+   "due": "SLA 4 ч · осталось 1 ч"
+  },
+  {
+   "id": "REQ-1029",
+   "type": "incident",
+   "title": "Пропал сетевой диск Z:",
+   "description": "Диск Z: (Отчётность) не подключается после обновления пароля.",
+   "caller": "Смирнова О. В.",
+   "assignee": "Павел Ермаков",
+   "state": "work",
+   "overdue": false,
+   "due": "SLA 8 ч · осталось 5 ч"
+  },
+  {
+   "id": "REQ-1031",
+   "type": "incident",
+   "title": "VPN не поднимается",
+   "description": "Клиент VPN выдаёт ошибку 809 на рабочем ПК.",
+   "caller": "Петров А. Н.",
+   "assignee": "Ольга Ким",
+   "state": "work",
+   "overdue": false,
+   "due": "SLA 4 ч · осталось 30 мин"
+  },
+  {
+   "id": "REQ-1038",
+   "type": "incident",
+   "title": "1С: не найден файл лицензии",
+   "description": "Свободных лицензий нет, передано на Л2 для расширения пула.",
+   "caller": "Бухгалтерия филиала",
+   "assignee": "Марина Белова",
+   "state": "work",
+   "overdue": false,
+   "due": "SLA 8 ч · осталось 4 ч"
+  },
+  {
+   "id": "REQ-1018",
+   "type": "incident",
+   "title": "Сброс пароля Wi-Fi",
+   "description": "Сбросил пароль после верификации по кадровой базе.",
+   "caller": "Отдел логистики",
+   "assignee": "Павел Ермаков",
+   "state": "done",
+   "overdue": false,
+   "due": "SLA 4 ч · выполнено"
+  },
+  {
+   "id": "REQ-1025",
+   "type": "incident",
+   "title": "Доступ к SharePoint",
+   "description": "Выдана права на сайт «Нормативы», доступ подтверждён.",
+   "caller": "Юридический отдел",
+   "assignee": "Марина Белова",
+   "state": "done",
+   "overdue": false,
+   "due": "SLA 8 ч · выполнено"
+  },
+  {
+   "id": "REQ-1043",
+   "type": "unregistered",
+   "title": "Гудки в телефоне, каб. 210",
+   "description": "Телефон снимает трубку, но гудки. Абонент не определился — звонок брошен.",
+   "caller": null,
+   "assignee": null,
+   "state": "new",
+   "overdue": false,
+   "due": "SLA 4 ч · осталось 2 ч"
+  },
+  {
+   "id": "REQ-1044",
+   "type": "unregistered",
+   "title": "Не печатает факс в бухгалтерии",
+   "description": "Факс не отправляет документы. Позвонили с городского, ФИО не назвали.",
+   "caller": null,
+   "assignee": null,
+   "state": "new",
+   "overdue": false,
+   "due": "SLA 8 ч · осталось 6 ч"
+  },
+  {
+   "id": "REQ-1045",
+   "type": "unregistered",
+   "title": "Не работает проектор в переговорной",
+   "description": "Проектор не включается. Сообщение оставлено на почте helpdesk, абонент не зарегистрирован.",
+   "caller": null,
+   "assignee": null,
+   "state": "new",
+   "overdue": false,
+   "due": "SLA 8 ч · осталось 7 ч"
+  },
+  {
+   "id": "REQ-1046",
+   "type": "unregistered",
+   "title": "Зависает курсор на ПК склада",
+   "description": "Курсор зависает каждые несколько минут. Заявка из чата, контакт не указан.",
+   "caller": null,
+   "assignee": null,
+   "state": "new",
+   "overdue": false,
+   "due": "SLA 8 ч · осталось 6 ч"
   }
  ]
 }
