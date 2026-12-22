@@ -264,6 +264,8 @@
       return Object.assign({}, op, { current: op.current ? Object.assign({}, op.current) : null });
     }),
     dutyEvents: seedDutyEvents(),
+    requests: (DATA.requests || []).map(function (r) { return Object.assign({}, r); }),
+    reqFilter: "all",
     pauseTargetId: null,
     pauseReason: "",
     analyticsPeriod: "today",
@@ -486,6 +488,8 @@
     const callBadge = state.active ? '<span class="nav-badge live">LIVE</span>' : "";
     const opsOnline = state.dutyOperators.filter((o) => o.status === "online" || o.status === "busy").length;
     const opsBadge = '<span class="nav-badge">' + opsOnline + "/" + state.dutyOperators.length + "</span>";
+    const reqOpen = (state.requests || []).filter(function (r) { return !r.assignee && r.state !== "done"; }).length;
+    const reqBadge = reqOpen ? '<span class="nav-badge">' + reqOpen + "</span>" : "";
 
     let html = "";
 
@@ -509,6 +513,8 @@
         navButton("queue", ICONS.queue, "Очередь звонков", queueBadge) +
         navButton("call", ICONS.headset, "Активный звонок", callBadge) +
         navActionButton("open-dial", ICONS.dialpad, "Набрать номер") +
+        '<div class="nav-section-label">Работа</div>' +
+        navButton("requests", ICONS.inbox, "Обращения", reqBadge) +
         '<div class="nav-section-label">Справка</div>' +
         navButton("history", ICONS.history, "История обращений", "") +
         navButton("kb", ICONS.book, "База знаний", "");
@@ -1744,6 +1750,7 @@
     else if (state.view === "kb") main.innerHTML = viewKb();
     else if (state.view === "duty") main.innerHTML = viewDuty();
     else if (state.view === "dashboard") main.innerHTML = viewDashboard();
+    else if (state.view === "requests") main.innerHTML = viewRequests();
   }
 
   function render() {
@@ -1754,6 +1761,117 @@
     renderMain();
     renderToasts();
     renderModal();
+  }
+
+  /* ---------------- Рендер: обращения в работу ---------------- */
+
+  const REQ_STATE_LABELS = { new: "Новое", work: "В работе", done: "Готово" };
+
+  function reqFiltered(list) {
+    if (state.reqFilter === "unassigned") {
+      return list.filter(function (r) { return !r.assignee && r.state !== "done"; });
+    }
+    if (state.reqFilter === "over") {
+      return list.filter(function (r) { return r.overdue && r.state !== "done"; });
+    }
+    return list;
+  }
+
+  function reqRowHTML(r) {
+    const openOver = r.overdue && r.state !== "done";
+    const badge = openOver
+      ? '<span class="req-badge over">Просрочено</span>'
+      : !r.assignee
+        ? '<span class="req-badge none">Не назначено</span>'
+        : '<span class="req-badge ' + esc(r.state) + '">' + (REQ_STATE_LABELS[r.state] || r.state) + "</span>";
+    const who = esc(r.assignee || "не назначено") + (r.caller ? " · " + esc(r.caller) : "");
+    const btn = r.state === "done"
+      ? ""
+      : r.assignee
+        ? '<button class="btn small success" data-action="req-close" data-id="' + esc(r.id) + '">Закрыть</button>'
+        : '<button class="btn small" data-action="req-assign" data-id="' + esc(r.id) + '">Назначить на меня</button>';
+    return (
+      '<div class="req-row' + (openOver ? " over" : "") + '">' +
+      '<span class="req-id">' + esc(r.id) + "</span>" +
+      '<div class="req-main"><strong>' + esc(r.title) + "</strong>" +
+      '<span class="req-meta">' + who + " · " + esc(r.due) + "</span></div>" +
+      badge + btn +
+      "</div>"
+    );
+  }
+
+  function reqBlockHTML(title, list, note) {
+    return (
+      '<div class="req-block">' +
+      '<div class="req-block-head"><h2>' + title + "</h2><span>" +
+      list.length + " " + plural(list.length, "обращение", "обращения", "обращений") +
+      (note ? " · " + note : "") + "</span></div>" +
+      (list.length
+        ? list.map(reqRowHTML).join("")
+        : '<div class="req-empty">Нет обращений по фильтру</div>') +
+      "</div>"
+    );
+  }
+
+  function reqWorkloadHTML() {
+    const byAssignee = new Map();
+    state.requests.forEach(function (r) {
+      if (!r.assignee || r.state === "done") return;
+      if (!byAssignee.has(r.assignee)) byAssignee.set(r.assignee, { count: 0, over: 0 });
+      const cell = byAssignee.get(r.assignee);
+      cell.count += 1;
+      if (r.overdue) cell.over += 1;
+    });
+    if (!byAssignee.size) return '<div class="req-empty">Нет активных исполнителей</div>';
+    const max = Math.max.apply(null, Array.from(byAssignee.values()).map(function (c) { return c.count; }));
+    return Array.from(byAssignee.entries())
+      .sort(function (a, b) { return b[1].count - a[1].count; })
+      .map(function (entry) {
+        const cell = entry[1];
+        return (
+          '<div class="mate-row">' +
+          '<span class="mate-name">' + esc(entry[0]) +
+          (cell.over ? ' <em class="mate-over">' + cell.over + "</em>" : "") + "</span>" +
+          '<span class="mate-bar"><i style="width:' + Math.round((cell.count / max) * 100) + '%"></i></span>' +
+          '<span class="mate-count">' + cell.count + "</span>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  function viewRequests() {
+    const open = state.requests.filter(function (r) { return r.state !== "done"; });
+    const closed = state.requests.length - open.length;
+    const unassigned = open.filter(function (r) { return !r.assignee; }).length;
+    const over = open.filter(function (r) { return r.overdue; }).length;
+    const filters = [
+      { id: "all", label: "Все" },
+      { id: "unassigned", label: "Не назначенные" },
+      { id: "over", label: "Просроченные" }
+    ];
+    const visible = reqFiltered(state.requests);
+    return (
+      '<section class="view view-requests">' +
+      '<div class="page-head"><div><h1>Обращения</h1>' +
+      "<p class=\"sub\">Инциденты и незарегистрированные обращения — отдельными списками</p></div></div>" +
+      '<div class="req-kpis">' +
+      '<div class="kpi"><strong>' + open.length + "</strong><span>в работе</span></div>" +
+      '<div class="kpi ok"><strong>' + closed + "</strong><span>закрыто сегодня</span></div>" +
+      '<div class="kpi warn"><strong>' + unassigned + "</strong><span>не назначено</span></div>" +
+      '<div class="kpi bad"><strong>' + over + "</strong><span>просрочено</span></div>" +
+      "</div>" +
+      '<div class="req-grid">' +
+      '<div class="card"><h2 class="card-title">Нагрузка по коллегам</h2>' + reqWorkloadHTML() + "</div>" +
+      '<div class="card"><h2 class="card-title">Список обращений</h2>' +
+      '<div class="req-filters">' + filters.map(function (f) {
+        return '<button class="filter-chip' + (state.reqFilter === f.id ? " active" : "") +
+          '" data-action="req-filter" data-filter="' + f.id + '">' + f.label + "</button>";
+      }).join("") + "</div>" +
+      reqBlockHTML("Инциденты", visible.filter(function (r) { return r.type === "incident"; })) +
+      reqBlockHTML("Незарегистрированные", visible.filter(function (r) { return r.type === "unregistered"; }), "без зарегистрированного абонента") +
+      "</div></div></section>"
+    );
   }
 
   /* ---------------- Действия ---------------- */
@@ -2140,6 +2258,35 @@
         state.view = el.dataset.view;
         render();
         break;
+
+      case "req-filter":
+        state.reqFilter = el.dataset.filter;
+        render();
+        break;
+
+      case "req-assign": {
+        const req = state.requests.find(function (x) { return x.id === el.dataset.id; });
+        if (!req) break;
+        req.assignee = "А. Соколова";
+        req.state = "work";
+        if (window.API) window.API.requestUpdated(req.id, { assignee: req.assignee, state: "work" });
+        pushDutyEvent("info", "Назначено обращение: " + req.id, req.title);
+        render();
+        addToast({ kind: "success", title: "Обращение назначено", text: req.id + " · " + req.title, duration: 3600 });
+        break;
+      }
+
+      case "req-close": {
+        const req = state.requests.find(function (x) { return x.id === el.dataset.id; });
+        if (!req) break;
+        req.state = "done";
+        req.overdue = false;
+        if (window.API) window.API.requestUpdated(req.id, { state: "done" });
+        pushDutyEvent("info", "Закрыто обращение: " + req.id, req.title);
+        render();
+        addToast({ kind: "success", title: "Обращение закрыто", text: req.id + " · " + req.title, duration: 3600 });
+        break;
+      }
 
       case "toggle-theme":
         state.theme = state.theme === "light" ? "dark" : "light";
