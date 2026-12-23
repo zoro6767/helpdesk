@@ -113,6 +113,24 @@ CREATE TABLE calls (
 CREATE INDEX idx_calls_state ON calls(state);
 CREATE INDEX idx_calls_employee ON calls(employee_id);
 
+-- Обращения в работу (инциденты и незарегистрированные) — панель «Обращения».
+-- Тип разделяет списки в интерфейсе отдельными строками-блоками.
+CREATE TABLE requests (
+    id          TEXT PRIMARY KEY,               -- REQ-1043
+    type        TEXT NOT NULL,                  -- incident | unregistered
+    title       TEXT NOT NULL,
+    description TEXT,
+    caller      TEXT,                           -- абонент (пусто у незарегистрированных)
+    assignee    TEXT,                           -- исполнитель, NULL — не назначено
+    state       TEXT NOT NULL DEFAULT 'new',    -- new | work | done
+    overdue     INTEGER NOT NULL DEFAULT 0,
+    due_text    TEXT,                           -- текст по SLA из телефонии/ITSM
+    created_at  INTEGER
+);
+
+CREATE INDEX idx_requests_type ON requests(type);
+CREATE INDEX idx_requests_state ON requests(state);
+
 -- Используемые в обращении статьи базы знаний
 CREATE TABLE call_kb (
     call_id    TEXT NOT NULL REFERENCES calls(id) ON DELETE CASCADE,

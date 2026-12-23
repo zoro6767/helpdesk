@@ -135,6 +135,15 @@ def bootstrap():
         for r in db.execute("SELECT * FROM analytics_hourly ORDER BY id")
     ]
 
+    requests = [
+        {"id": r["id"], "type": r["type"], "title": r["title"],
+         "description": r["description"], "caller": r["caller"],
+         "assignee": r["assignee"], "state": r["state"],
+         "overdue": bool(r["overdue"]), "due": r["due_text"]}
+        for r in db.execute(
+            "SELECT * FROM requests ORDER BY overdue DESC, id DESC")
+    ]
+
     return {
         "categories": categories,
         "employees": employees,
@@ -146,4 +155,5 @@ def bootstrap():
         "operators": operators,
         "analyticsDaily": analytics_daily,
         "analyticsHourly": analytics_hourly,
+        "requests": requests,
     }

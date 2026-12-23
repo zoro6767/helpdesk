@@ -151,6 +151,17 @@ def seed_database(conn, seed_path=None):
          for x in data.get("analyticsHourly", [])],
     )
 
+    # Обращения в работу: инциденты и незарегистрированные
+    cur.executemany(
+        "INSERT INTO requests (id, type, title, description, caller,"
+        " assignee, state, overdue, due_text) VALUES (?,?,?,?,?,?,?,?,?)",
+        [(r["id"], r.get("type", "incident"), r.get("title", ""),
+          r.get("description", ""), r.get("caller"), r.get("assignee"),
+          r.get("state", "new"), 1 if r.get("overdue") else 0,
+          r.get("due", ""))
+         for r in data.get("requests", [])],
+    )
+
     conn.commit()
     return {
         "employees": len(employees),
@@ -159,4 +170,5 @@ def seed_database(conn, seed_path=None):
         "queue": len(queue),
         "history": len(history),
         "operators": len(data.get("operators", [])),
+        "requests": len(data.get("requests", [])),
     }

@@ -4631,3 +4631,45 @@ svg {
   }
 }
 
+
+/* ============================================================
+   Раздел «Обращения»: инциденты и незарегистрированные
+   ============================================================ */
+.req-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.req-kpis .kpi { background: var(--panel); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.req-kpis .kpi strong { font-size: 24px; }
+.req-kpis .kpi span { color: var(--muted); font-size: 12px; }
+.req-kpis .kpi.ok strong { color: var(--success); }
+.req-kpis .kpi.warn strong { color: var(--warning); }
+.req-kpis .kpi.bad strong { color: var(--danger); }
+.req-grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+.req-grid .card { background: var(--panel); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 16px; }
+.req-grid .card-title { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.mate-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.mate-name { font-size: 13px; min-width: 118px; }
+.mate-over { color: var(--danger); font-style: normal; font-size: 11px; }
+.mate-bar { flex: 1; height: 6px; border-radius: 6px; background: var(--panel-3); overflow: hidden; }
+.mate-bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.mate-count { font-size: 13px; font-weight: 700; min-width: 18px; text-align: right; }
+.req-filters { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.req-block { margin-bottom: 18px; }
+.req-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 6px 2px 8px; }
+.req-block-head h2 { margin: 0; font-size: 14px; }
+.req-block-head span { color: var(--muted-2); font-size: 11.5px; }
+.req-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); background: var(--panel-2); margin-bottom: 8px; }
+.req-row.over { border-left: 3px solid var(--danger); }
+.req-id { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 78px; }
+.req-main { flex: 1; min-width: 0; }
+.req-main strong { display: block; font-size: 13px; }
+.req-meta { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.req-badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+.req-badge.new { background: var(--accent-soft); color: var(--accent); }
+.req-badge.work { background: var(--warning-soft); color: var(--warning); }
+.req-badge.done { background: var(--success-soft); color: var(--success); }
+.req-badge.none { background: var(--panel-3); color: var(--muted); }
+.req-badge.over { background: var(--danger-soft); color: var(--danger); }
+.req-empty { color: var(--muted); font-size: 12.5px; padding: 10px 2px; }
+@media (max-width: 1100px) {
+  .req-grid { grid-template-columns: 1fr; }
+  .req-kpis { grid-template-columns: repeat(2, 1fr); }
+}

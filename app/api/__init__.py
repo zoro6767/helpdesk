@@ -34,5 +34,6 @@ def register_api(app):
     from . import articles  # noqa: F401
     from . import operators  # noqa: F401
     from . import analytics  # noqa: F401
+    from . import requests  # noqa: F401
 
     app.register_blueprint(api_bp)

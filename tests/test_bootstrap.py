@@ -3,7 +3,7 @@
 EXPECTED_KEYS = {
     "categories", "employees", "reasons", "articles", "initialQueue",
     "initialHistory", "workplaces", "operators", "analyticsDaily",
-    "analyticsHourly",
+    "analyticsHourly", "requests",
 }
 
 

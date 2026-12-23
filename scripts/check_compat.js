@@ -34,6 +34,8 @@ fetch("http://127.0.0.1:8000/api/bootstrap")
     eq("analyticsDaily", keys(demo.analyticsDaily[0]), keys(api.analyticsDaily[0]));
     eq("analyticsHourly", keys(demo.analyticsHourly[0]), keys(api.analyticsHourly[0]));
     sup("history item", keys(demo.initialHistory[0]), keys(api.initialHistory.find((h) => demo.initialHistory.some((d) => d.id === h.id))));
+    eq("request item", keys(demo.requests[0]), keys(api.requests[0]));
+    eq("counts requests", demo.requests.length, api.requests.length);
     eq("counts employees", demo.employees.length, api.employees.length);
     eq("counts articles", demo.articles.length, api.articles.length);
     eq("counts operators", demo.operators.length, api.operators.length);

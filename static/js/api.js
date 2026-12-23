@@ -116,6 +116,11 @@ window.API = (function () {
         statusSince: op.statusSince,
         statusReason: op.statusReason || ""
       });
+    },
+
+    /* Назначение исполнителя и закрытие обращения */
+    requestUpdated: function (id, patchBody) {
+      send("PATCH", "/requests/" + encodeURIComponent(id), patchBody);
     }
   };
 })();
