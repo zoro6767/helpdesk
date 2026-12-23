@@ -1784,18 +1784,13 @@
       : !r.assignee
         ? '<span class="req-badge none">Не назначено</span>'
         : '<span class="req-badge ' + esc(r.state) + '">' + (REQ_STATE_LABELS[r.state] || r.state) + "</span>";
-    const who = esc(r.assignee || "не назначено") + (r.caller ? " · " + esc(r.caller) : "");
-    const btn = r.state === "done"
-      ? ""
-      : r.assignee
-        ? '<button class="btn small success" data-action="req-close" data-id="' + esc(r.id) + '">Закрыть</button>'
-        : '<button class="btn small" data-action="req-assign" data-id="' + esc(r.id) + '">Назначить на меня</button>';
+    const who = esc(r.assignee || "не назначено") + " · " + esc(r.caller || "абонент не зарегистрирован");
     return (
       '<div class="req-row' + (openOver ? " over" : "") + '">' +
       '<span class="req-id">' + esc(r.id) + "</span>" +
       '<div class="req-main"><strong>' + esc(r.title) + "</strong>" +
       '<span class="req-meta">' + who + " · " + esc(r.due) + "</span></div>" +
-      badge + btn +
+      badge +
       "</div>"
     );
   }
@@ -1854,7 +1849,7 @@
     return (
       '<section class="view view-requests">' +
       '<div class="page-head"><div><h1>Обращения</h1>' +
-      "<p class=\"sub\">Инциденты и незарегистрированные обращения — отдельными списками</p></div></div>" +
+      "<p class=\"sub\">Два вида заявок — инциденты и обычные; режим отслеживания</p></div></div>" +
       '<div class="req-kpis">' +
       '<div class="kpi"><strong>' + open.length + "</strong><span>в работе</span></div>" +
       '<div class="kpi ok"><strong>' + closed + "</strong><span>закрыто сегодня</span></div>" +
@@ -1868,8 +1863,8 @@
         return '<button class="filter-chip' + (state.reqFilter === f.id ? " active" : "") +
           '" data-action="req-filter" data-filter="' + f.id + '">' + f.label + "</button>";
       }).join("") + "</div>" +
-      reqBlockHTML("Инциденты", visible.filter(function (r) { return r.type === "incident"; })) +
-      reqBlockHTML("Незарегистрированные", visible.filter(function (r) { return r.type === "unregistered"; }), "без зарегистрированного абонента") +
+      reqBlockHTML("Инциденты", visible.filter(function (r) { return r.type === "incident"; }), "подтверждённые сбои") +
+      reqBlockHTML("Обычные заявки", visible.filter(function (r) { return r.type === "regular"; }), "доступы, сбросы и необработанные сообщения") +
       "</div></div></section>"
     );
   }
@@ -2264,29 +2259,6 @@
         render();
         break;
 
-      case "req-assign": {
-        const req = state.requests.find(function (x) { return x.id === el.dataset.id; });
-        if (!req) break;
-        req.assignee = "А. Соколова";
-        req.state = "work";
-        if (window.API) window.API.requestUpdated(req.id, { assignee: req.assignee, state: "work" });
-        pushDutyEvent("info", "Назначено обращение: " + req.id, req.title);
-        render();
-        addToast({ kind: "success", title: "Обращение назначено", text: req.id + " · " + req.title, duration: 3600 });
-        break;
-      }
-
-      case "req-close": {
-        const req = state.requests.find(function (x) { return x.id === el.dataset.id; });
-        if (!req) break;
-        req.state = "done";
-        req.overdue = false;
-        if (window.API) window.API.requestUpdated(req.id, { state: "done" });
-        pushDutyEvent("info", "Закрыто обращение: " + req.id, req.title);
-        render();
-        addToast({ kind: "success", title: "Обращение закрыто", text: req.id + " · " + req.title, duration: 3600 });
-        break;
-      }
 
       case "toggle-theme":
         state.theme = state.theme === "light" ? "dark" : "light";
