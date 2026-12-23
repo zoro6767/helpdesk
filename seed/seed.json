@@ -546,7 +546,7 @@
    "category": "VPN и доступ",
    "priority": "high",
    "channel": "телефон",
-   "waitingSince": 1796902173537,
+   "waitingSince": 1796902480937,
    "attempts": 2
   },
   {
@@ -559,7 +559,7 @@
    "channel": "телефон",
    "unknown": true,
    "workplaceMissing": true,
-   "waitingSince": 1796901965537,
+   "waitingSince": 1796902272937,
    "attempts": 1
   },
   {
@@ -570,7 +570,7 @@
    "category": "1С",
    "priority": "high",
    "channel": "телефон",
-   "waitingSince": 1796901760537,
+   "waitingSince": 1796902067937,
    "attempts": 1
   },
   {
@@ -582,7 +582,7 @@
    "priority": "low",
    "channel": "телефон",
    "workplaceMissing": true,
-   "waitingSince": 1796901615537,
+   "waitingSince": 1796901922937,
    "attempts": 1
   }
  ],
@@ -873,7 +873,7 @@
    "line": "1 линия",
    "self": true,
    "status": "online",
-   "statusSince": 1796902065537,
+   "statusSince": 1796902372938,
    "statusReason": "",
    "callsToday": 14,
    "rating": 4.8,
@@ -885,7 +885,7 @@
    "name": "Дмитрий Орлов",
    "line": "2 линия · Сеть и VPN",
    "status": "busy",
-   "statusSince": 1796901945537,
+   "statusSince": 1796902252938,
    "statusReason": "",
    "callsToday": 9,
    "rating": 4.5,
@@ -894,7 +894,7 @@
     "caller": "Иванова Мария Сергеевна",
     "topic": "VPN — ошибка 809",
     "direction": "incoming",
-    "startedAt": 1796901945537
+    "startedAt": 1796902252938
    }
   },
   {
@@ -902,7 +902,7 @@
    "name": "Марина Белова",
    "line": "2 линия · 1С",
    "status": "busy",
-   "statusSince": 1796902245537,
+   "statusSince": 1796902552938,
    "statusReason": "",
    "callsToday": 11,
    "rating": 4.7,
@@ -911,7 +911,7 @@
     "caller": "Смирнова Ольга Викторовна",
     "topic": "1С — файл лицензии",
     "direction": "incoming",
-    "startedAt": 1796902245537
+    "startedAt": 1796902552938
    }
   },
   {
@@ -919,7 +919,7 @@
    "name": "Сергей Гусев",
    "line": "2 линия · Оборудование",
    "status": "online",
-   "statusSince": 1796902305537,
+   "statusSince": 1796902612938,
    "statusReason": "",
    "callsToday": 7,
    "rating": 4.2,
@@ -931,7 +931,7 @@
    "name": "Ольга Ким",
    "line": "2 линия · ИБ",
    "status": "pause",
-   "statusSince": 1796901705537,
+   "statusSince": 1796902012938,
    "statusReason": "Обед",
    "callsToday": 6,
    "rating": 4.9,
@@ -943,7 +943,7 @@
    "name": "Павел Ермаков",
    "line": "1 линия",
    "status": "busy",
-   "statusSince": 1796902125537,
+   "statusSince": 1796902432938,
    "statusReason": "",
    "callsToday": 16,
    "rating": 4.4,
@@ -952,7 +952,7 @@
     "caller": "Петров Алексей Николаевич",
     "topic": "Почта — внешние адреса",
     "direction": "incoming",
-    "startedAt": 1796902125537
+    "startedAt": 1796902432938
    }
   },
   {
@@ -960,7 +960,7 @@
    "name": "Елена Титова",
    "line": "1 линия",
    "status": "online",
-   "statusSince": 1796902365537,
+   "statusSince": 1796902672938,
    "statusReason": "",
    "callsToday": 12,
    "rating": 4.6,
@@ -972,7 +972,7 @@
    "name": "Игорь Савельев",
    "line": "1 линия",
    "status": "offline",
-   "statusSince": 1796895225537,
+   "statusSince": 1796895532938,
    "statusReason": "Смена завершена",
    "callsToday": 4,
    "rating": 4.1,
@@ -1403,7 +1403,7 @@
   },
   {
    "id": "REQ-1018",
-   "type": "incident",
+   "type": "regular",
    "title": "Сброс пароля Wi-Fi",
    "description": "Сбросил пароль после верификации по кадровой базе.",
    "caller": "Отдел логистики",
@@ -1414,9 +1414,9 @@
   },
   {
    "id": "REQ-1025",
-   "type": "incident",
+   "type": "regular",
    "title": "Доступ к SharePoint",
-   "description": "Выдана права на сайт «Нормативы», доступ подтверждён.",
+   "description": "Выданы права на сайт «Нормативы», доступ подтверждён.",
    "caller": "Юридический отдел",
    "assignee": "Марина Белова",
    "state": "done",
@@ -1425,7 +1425,7 @@
   },
   {
    "id": "REQ-1043",
-   "type": "unregistered",
+   "type": "regular",
    "title": "Гудки в телефоне, каб. 210",
    "description": "Телефон снимает трубку, но гудки. Абонент не определился — звонок брошен.",
    "caller": null,
@@ -1436,7 +1436,7 @@
   },
   {
    "id": "REQ-1044",
-   "type": "unregistered",
+   "type": "regular",
    "title": "Не печатает факс в бухгалтерии",
    "description": "Факс не отправляет документы. Позвонили с городского, ФИО не назвали.",
    "caller": null,
@@ -1447,7 +1447,7 @@
   },
   {
    "id": "REQ-1045",
-   "type": "unregistered",
+   "type": "regular",
    "title": "Не работает проектор в переговорной",
    "description": "Проектор не включается. Сообщение оставлено на почте helpdesk, абонент не зарегистрирован.",
    "caller": null,
@@ -1458,7 +1458,7 @@
   },
   {
    "id": "REQ-1046",
-   "type": "unregistered",
+   "type": "regular",
    "title": "Зависает курсор на ПК склада",
    "description": "Курсор зависает каждые несколько минут. Заявка из чата, контакт не указан.",
    "caller": null,

@@ -703,10 +703,11 @@ window.DATA = (function () {
     { label: "17", incoming: 2, outgoing: 1 }
   ];
 
-  /* Обращения в работу: инциденты и незарегистрированные.
+  /* Обращения в работу: два вида заявок — обычные и инциденты.
      type разделяет списки в панели «Обращения» отдельными блоками:
-     incident — подтверждённый сбой у абонента;
-     unregistered — обращение без зарегистрированного абонента/исполнителя. */
+     incident — подтверждённый сбой (что-то сломалось, не работает);
+     regular — обычные заявки (доступы, сбросы, подключения, необработанные
+     сообщения без зарегистрированного абонента). */
   const requests = [
     { id: "REQ-1036", type: "incident", title: "Не работает сканер в приёмной", description: "Сканирование невозможно, документы не оцифровываются. Просят временное устройство.", caller: "Секретариат, каб. 105", assignee: "Ольга Ким", state: "work", overdue: true, due: "просрочено на 2 ч 40 мин" },
     { id: "REQ-1040", type: "incident", title: "Не загружается 1С на рабочем ПК", description: "Ошибка подключения к серверу терминализации. Абонент VIP, повторное обращение.", caller: "Иванова М. С. (VIP)", assignee: "Дмитрий Волков", state: "work", overdue: true, due: "просрочено на 40 мин" },
@@ -714,12 +715,12 @@ window.DATA = (function () {
     { id: "REQ-1029", type: "incident", title: "Пропал сетевой диск Z:", description: "Диск Z: (Отчётность) не подключается после обновления пароля.", caller: "Смирнова О. В.", assignee: "Павел Ермаков", state: "work", overdue: false, due: "SLA 8 ч · осталось 5 ч" },
     { id: "REQ-1031", type: "incident", title: "VPN не поднимается", description: "Клиент VPN выдаёт ошибку 809 на рабочем ПК.", caller: "Петров А. Н.", assignee: "Ольга Ким", state: "work", overdue: false, due: "SLA 4 ч · осталось 30 мин" },
     { id: "REQ-1038", type: "incident", title: "1С: не найден файл лицензии", description: "Свободных лицензий нет, передано на Л2 для расширения пула.", caller: "Бухгалтерия филиала", assignee: "Марина Белова", state: "work", overdue: false, due: "SLA 8 ч · осталось 4 ч" },
-    { id: "REQ-1018", type: "incident", title: "Сброс пароля Wi-Fi", description: "Сбросил пароль после верификации по кадровой базе.", caller: "Отдел логистики", assignee: "Павел Ермаков", state: "done", overdue: false, due: "SLA 4 ч · выполнено" },
-    { id: "REQ-1025", type: "incident", title: "Доступ к SharePoint", description: "Выдана права на сайт «Нормативы», доступ подтверждён.", caller: "Юридический отдел", assignee: "Марина Белова", state: "done", overdue: false, due: "SLA 8 ч · выполнено" },
-    { id: "REQ-1043", type: "unregistered", title: "Гудки в телефоне, каб. 210", description: "Телефон снимает трубку, но гудки. Абонент не определился — звонок брошен.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 4 ч · осталось 2 ч" },
-    { id: "REQ-1044", type: "unregistered", title: "Не печатает факс в бухгалтерии", description: "Факс не отправляет документы. Позвонили с городского, ФИО не назвали.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 8 ч · осталось 6 ч" },
-    { id: "REQ-1045", type: "unregistered", title: "Не работает проектор в переговорной", description: "Проектор не включается. Сообщение оставлено на почте helpdesk, абонент не зарегистрирован.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 8 ч · осталось 7 ч" },
-    { id: "REQ-1046", type: "unregistered", title: "Зависает курсор на ПК склада", description: "Курсор зависает каждые несколько минут. Заявка из чата, контакт не указан.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 8 ч · осталось 6 ч" }
+    { id: "REQ-1018", type: "regular", title: "Сброс пароля Wi-Fi", description: "Сбросил пароль после верификации по кадровой базе.", caller: "Отдел логистики", assignee: "Павел Ермаков", state: "done", overdue: false, due: "SLA 4 ч · выполнено" },
+    { id: "REQ-1025", type: "regular", title: "Доступ к SharePoint", description: "Выданы права на сайт «Нормативы», доступ подтверждён.", caller: "Юридический отдел", assignee: "Марина Белова", state: "done", overdue: false, due: "SLA 8 ч · выполнено" },
+    { id: "REQ-1043", type: "regular", title: "Гудки в телефоне, каб. 210", description: "Телефон снимает трубку, но гудки. Абонент не определился — звонок брошен.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 4 ч · осталось 2 ч" },
+    { id: "REQ-1044", type: "regular", title: "Не печатает факс в бухгалтерии", description: "Факс не отправляет документы. Позвонили с городского, ФИО не назвали.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 8 ч · осталось 6 ч" },
+    { id: "REQ-1045", type: "regular", title: "Не работает проектор в переговорной", description: "Проектор не включается. Сообщение оставлено на почте helpdesk, абонент не зарегистрирован.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 8 ч · осталось 7 ч" },
+    { id: "REQ-1046", type: "regular", title: "Зависает курсор на ПК склада", description: "Курсор зависает каждые несколько минут. Заявка из чата, контакт не указан.", caller: null, assignee: null, state: "new", overdue: false, due: "SLA 8 ч · осталось 6 ч" }
   ];
 
   return {
