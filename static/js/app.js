@@ -498,6 +498,8 @@
         '<div class="nav-section-label">Дежурство</div>' +
         navButton("duty", ICONS.users, "Обзор смены", opsBadge) +
         navButton("queue", ICONS.queue, "Очередь звонков", queueBadge) +
+        '<div class="nav-section-label">Работа</div>' +
+        navButton("requests", ICONS.inbox, "Обращения", reqBadge) +
         '<div class="nav-section-label">Справка</div>' +
         navButton("history", ICONS.history, "История обращений", "") +
         navButton("kb", ICONS.book, "База знаний", "");
@@ -513,8 +515,6 @@
         navButton("queue", ICONS.queue, "Очередь звонков", queueBadge) +
         navButton("call", ICONS.headset, "Активный звонок", callBadge) +
         navActionButton("open-dial", ICONS.dialpad, "Набрать номер") +
-        '<div class="nav-section-label">Работа</div>' +
-        navButton("requests", ICONS.inbox, "Обращения", reqBadge) +
         '<div class="nav-section-label">Справка</div>' +
         navButton("history", ICONS.history, "История обращений", "") +
         navButton("kb", ICONS.book, "База знаний", "");
