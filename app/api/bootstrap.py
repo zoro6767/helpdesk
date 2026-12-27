@@ -30,6 +30,7 @@ def _queue_row(r):
         "channel": r["channel"],
         "waitingSince": r["queued_at"],
         "attempts": r["attempts"],
+        "requestId": r["request_id"],
     }
 
 
@@ -49,6 +50,7 @@ def _history_row(r, kb_used):
         "kbUsed": kb_used,
         "ticket": r["ticket"],
         "itiliumStatus": r["itilium_status"],
+        "requestId": r["request_id"],
     }
 
 

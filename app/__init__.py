@@ -30,6 +30,6 @@ def create_app(config_class=Config):
     @app.get("/api/health")
     def health():
         """Служебный эндпоинт: проверка, что API жив."""
-        return jsonify(status="ok", service="helpdesk-l1", version="1.0.0")
+        return jsonify(status="ok", service="helpdesk-l1", version="1.3.0")
 
     return app

@@ -496,7 +496,7 @@ window.DATA = (function () {
 
   const initialQueue = [
     {
-      id: "c-1001",
+      id: "c-1001", requestId: "REQ-1031",
       employeeId: "e1",
       phone: "+7 921 445-12-90",
       reason: "Не подключается VPN — ошибка 809",
@@ -520,7 +520,7 @@ window.DATA = (function () {
       attempts: 1
     },
     {
-      id: "c-1003",
+      id: "c-1003", requestId: "REQ-1038",
       employeeId: "e3",
       phone: "+7 903 551-04-18",
       reason: "1С не запускается: «Не найден файл лицензии»",
@@ -554,7 +554,7 @@ window.DATA = (function () {
   const initialHistory = [
     { id: "h-901", employeeId: "e5", phone: "+7 925 117-40-02", reason: "Нет доступа к сетевой папке «Отчётность»", category: "Доступы и папки", result: "resolved", startedAt: dayOffset(1, 16, 42), duration: 9 * 60 + 18, operator: "А. Соколова", notes: "Добавил в группу доступа FS-Отчётность-RW, попросил перелогиниться. Доступ появился.", kbUsed: ["kb-share-access"] },
     { id: "h-902", employeeId: "e12", phone: "+7 916 411-63-50", reason: "Не открывается сайт банка, ошибка сертификата", category: "Сеть и интернет", result: "resolved", startedAt: dayOffset(1, 14, 10), duration: 6 * 60 + 5, operator: "А. Соколова", notes: "Сбилась системная дата. Синхронизировал время, сертификат стал валидным.", kbUsed: ["kb-cert-bank"] },
-    { id: "h-903", employeeId: "e7", phone: "+7 903 224-90-71", reason: "1С не запускается: «Не найден файл лицензии»", category: "1С", result: "escalated", startedAt: dayOffset(1, 11, 25), duration: 12 * 60 + 40, operator: "М. Белова", notes: "Свободных лицензий нет, передано на Л2 «1С» для расширения пула.", kbUsed: ["kb-1c-license"] },
+    { id: "h-903", requestId: "REQ-1038", employeeId: "e7", phone: "+7 903 224-90-71", reason: "1С не запускается: «Не найден файл лицензии»", category: "1С", result: "escalated", startedAt: dayOffset(1, 11, 25), duration: 12 * 60 + 40, operator: "М. Белова", notes: "Свободных лицензий нет, передано на Л2 «1С» для расширения пула.", kbUsed: ["kb-1c-license"] },
     { id: "h-904", employeeId: "e6", phone: "+7 921 778-33-44", reason: "В Excel пропали надстройки анализа данных", category: "Офисные приложения", result: "resolved", startedAt: dayOffset(2, 10, 5), duration: 7 * 60 + 30, operator: "А. Соколова", notes: "Включил надстройку «Пакет анализа» в параметрах Excel.", kbUsed: [] },
     { id: "h-905", employeeId: "e9", phone: "+7 911 902-15-63", reason: "Компьютер сильно тормозит, всё виснет", category: "Рабочие станции", result: "resolved", startedAt: dayOffset(2, 9, 15), duration: 15 * 60 + 12, operator: "С. Гусев", notes: "Из автозагрузки убраны лишние приложения, освобождено 14 ГБ на диске.", kbUsed: ["kb-slow-pc"] },
     { id: "h-906", employeeId: "e3", phone: "+7 903 551-04-18", reason: "Забыл пароль от учётной записи Windows", category: "Учётные записи", result: "resolved", startedAt: dayOffset(3, 15, 48), duration: 4 * 60 + 2, operator: "А. Соколова", notes: "Сбросила пароль после верификации по добавочному номеру и должности.", kbUsed: ["kb-password-reset"] },

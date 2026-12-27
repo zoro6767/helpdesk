@@ -107,7 +107,8 @@ CREATE TABLE calls (
     notes         TEXT,
     transfer_to   TEXT,
     ticket        TEXT,                          -- номер заявки в ITSM
-    itilium_status TEXT
+    itilium_status TEXT,
+    request_id    TEXT REFERENCES requests(id)  -- связанная заявка REQ-…
 );
 
 CREATE INDEX idx_calls_state ON calls(state);

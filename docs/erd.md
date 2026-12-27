@@ -9,6 +9,7 @@ erDiagram
     WORKPLACES ||--o{ CALLS : "рабочее место"
     OPERATORS ||--o{ CALLS : "обслужил"
     OPERATORS ||--o{ EVENTS : "события смены"
+    REQUESTS ||--o{ CALLS : "связанные звонки"
 
     EMPLOYEES {
         text id PK
@@ -60,6 +61,18 @@ erDiagram
         text notes
         text transfer_to
         text ticket "Л1-№ заявки"
+        text request_id FK "связанная заявка REQ-…"
+    }
+    REQUESTS {
+        text id PK "REQ-10xx"
+        text type "regular | incident"
+        text title
+        text description
+        text caller
+        text assignee
+        text state "new | in_progress | ready | done"
+        int overdue
+        text due_text
     }
     CALL_KB {
         text call_id FK
@@ -117,3 +130,5 @@ erDiagram
 - Пересоздание: `python run.py --reset-db` (или удаление `instance/helpdesk.db`).
 - `employees.tickets` из демо-данных нормализованы в таблицу `TICKETS`.
 - `CALL_KB` реализует связь «обращение ↔ использованные статьи БЗ».
+- `CALLS.REQUEST_ID` ссылается на `REQUESTS.ID`: чип «Связанная заявка»
+  в истории звонков ведёт к обращению в панели дежурного.

@@ -41,7 +41,8 @@ window.API = (function () {
         category: call.category,
         channel: call.channel,
         waitingSince: call.waitingSince,
-        attempts: call.attempts || 1
+        attempts: call.attempts || 1,
+        requestId: call.requestId || null
       });
     },
 

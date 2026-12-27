@@ -266,6 +266,7 @@
     dutyEvents: seedDutyEvents(),
     requests: (DATA.requests || []).map(function (r) { return Object.assign({}, r); }),
     reqFilter: "all",
+    reqHighlight: null,
     pauseTargetId: null,
     pauseReason: "",
     analyticsPeriod: "today",
@@ -501,14 +502,14 @@
         '<div class="nav-section-label">Работа</div>' +
         navButton("requests", ICONS.inbox, "Обращения", reqBadge) +
         '<div class="nav-section-label">Справка</div>' +
-        navButton("history", ICONS.history, "История обращений", "") +
+        navButton("history", ICONS.history, "История звонков", "") +
         navButton("kb", ICONS.book, "База знаний", "");
     } else if (state.panel === "manager") {
       html =
         '<div class="nav-section-label">Аналитика</div>' +
         navButton("dashboard", ICONS.dashboard, "Дашборд", "") +
         '<div class="nav-section-label">Справка</div>' +
-        navButton("history", ICONS.history, "История обращений", "");
+        navButton("history", ICONS.history, "История звонков", "");
     } else {
       html =
         '<div class="nav-section-label">Линия</div>' +
@@ -516,7 +517,7 @@
         navButton("call", ICONS.headset, "Активный звонок", callBadge) +
         navActionButton("open-dial", ICONS.dialpad, "Набрать номер") +
         '<div class="nav-section-label">Справка</div>' +
-        navButton("history", ICONS.history, "История обращений", "") +
+        navButton("history", ICONS.history, "Звонки", "") +
         navButton("kb", ICONS.book, "База знаний", "");
     }
 
@@ -768,7 +769,7 @@
       employeeCardHTML(call, emp) +
       workplaceCardHTML(call, emp) +
 
-      '<section class="card"><div class="card-title">' + ICONS.history + "История обращений" +
+      '<section class="card"><div class="card-title">' + ICONS.history + "История звонков абонента" +
       '<span class="spacer"></span><span class="chip">1С:ITILIUM</span></div>' + ticketsHTML(emp, 3) + "</section>" +
 
       '<section class="card"><div class="card-title">' + ICONS.book + "Популярные статьи<span class=\"spacer\"></span>" +
@@ -919,13 +920,10 @@
       '<span class="chip mono">' + (wp ? esc(wp.ip) : "IP не указан") + "</span>" +
       (emp && emp.vip ? '<span class="tag vip">VIP</span>' : "") + "</div></div>" +
 
-      '<section class="card"><div class="card-title">' + ICONS.note + "Заметки по звонку</div>" +
-      '<textarea class="notes-area" id="call-notes" placeholder="Что проверили, что сделали, что сказал абонент…">' + esc(active.notes) + "</textarea>" +
-      '<div class="templates">' + NOTE_TEMPLATES.map(function (t) {
-        return '<button class="template-chip" data-action="template" data-text="' + esc(t) + '">+ ' + esc(t) + "</button>";
-      }).join("") + "</div></section>" +
+      '<section class="card notes-hint"><div class="card-title">' + ICONS.note + "Комментарий к звонку</div>" +
+      '<p class="hint-text">Фиксируется только при завершении звонка: комментарий сохранится в разделе «Звонки» вместе с результатом.</p></section>' +
 
-      '<section class="card"><div class="card-title">' + ICONS.history + "История обращений" +
+      '<section class="card"><div class="card-title">' + ICONS.history + "История звонков абонента" +
       '<span class="spacer"></span><span class="chip">1С:ITILIUM</span></div>' + ticketsHTML(emp, 3) + "</section>" +
 
       "</div>" +
@@ -1001,6 +999,11 @@
 
   const RESULT_LABELS = { resolved: "Решено", escalated: "Эскалация", missed: "Пропущен", transferred: "Переведён" };
 
+  function commentPreview(text) {
+    const t = String(text).replace(/\s+/g, " ").trim();
+    return t.length > 80 ? t.slice(0, 80) + "…" : t;
+  }
+
   function historyRowHTML(record) {
     const emp = employeeById.get(record.employeeId);
     const empName = emp ? emp.name : record.employeeName || "Неизвестный абонент";
@@ -1017,7 +1020,11 @@
       '<span class="ticket-no mono">' + esc(record.ticket || "—") + "</span>" +
       '<span class="when">' + esc(fmtShortDateTime(record.startedAt)) + "</span>" +
       '<span class="who"><strong>' + esc(empName) + "</strong><span>" + (outgoing ? "Исходящий · " : "") + esc(empCompany) + "</span></span>" +
-      '<span class="topic">' + esc(record.reason || "—") + "</span>" +
+      '<span class="topic">' + esc(record.reason || "—") +
+      (record.notes ? '<small class="h-comment">💬 ' + esc(commentPreview(record.notes)) + "</small>" : "") +
+      (record.requestId ? '<small class="h-comment">Связанная заявка: '
+        + '<span class="req-link" data-action="req-goto" data-id="' + esc(record.requestId) + '">' + esc(record.requestId) + "</span></small>" : "") +
+      "</span>" +
       '<span class="result"><span class="tag ' + (open ? "open" : "closed") + '">' + (open ? "Открыто" : "Закрыто") + "</span></span>" +
       '<span class="chev">' + ICONS.chevron + "</span>" +
       "</button>" +
@@ -1056,10 +1063,10 @@
 
     return (
       '<section class="view view-history">' +
-      '<div class="page-head"><div><h1>История обращений</h1><p class="sub">1С:ITILIUM · последние обращения: ' + total + "</p></div></div>" +
+      '<div class="page-head"><div><h1>История звонков</h1><p class="sub">завершённые звонки, результаты и комментарии оператора · всего: ' + total + "</p></div></div>" +
       '<div class="toolbar">' +
       '<div class="search">' + ICONS.search +
-      '<input class="input" id="history-search" type="search" placeholder="Поиск по номеру SD, абоненту, компании, теме…" value="' + esc(state.historyQuery) + '" autocomplete="off" /></div>' +
+      '<input class="input" id="history-search" type="search" placeholder="Поиск по номеру, абоненту, теме или комментарии…" value="' + esc(state.historyQuery) + '" autocomplete="off" /></div>' +
       '<div class="filters">' + filters.map(function (f) {
         return '<button class="filter-chip' + (state.historyFilter === f.id ? " active" : "") + '" data-action="history-filter" data-filter="' + f.id + '">' + f.label + "</button>";
       }).join("") + "</div></div>" +
@@ -1522,7 +1529,10 @@
           '<span class="rb-text"><strong>' + r.title + "</strong><small>" + r.hint + "</small></span></button>";
       }).join("") + "</div>" +
       '<label class="field-label" for="end-comment">Комментарий для истории</label>' +
-      '<textarea class="notes-area" id="end-comment" placeholder="Что сделали и чем закончилось…">' + esc(state.endComment) + "</textarea>";
+      '<textarea class="notes-area" id="end-comment" placeholder="Что сделали и чем закончилось…">' + esc(state.endComment) + "</textarea>" +
+      '<div class="templates">' + NOTE_TEMPLATES.map(function (t) {
+        return '<button class="template-chip" data-action="template" data-text="' + esc(t) + '">+ ' + esc(t) + "</button>";
+      }).join("") + "</div>";
 
     const foot =
       '<button class="btn ghost" data-action="close-modal">Отмена</button>' +
@@ -1786,8 +1796,9 @@
         : '<span class="req-badge ' + esc(r.state) + '">' + (REQ_STATE_LABELS[r.state] || r.state) + "</span>";
     const who = esc(r.assignee || "не назначено") + " · " + esc(r.caller || "абонент не зарегистрирован");
     return (
-      '<div class="req-row' + (openOver ? " over" : "") + '">' +
+      '<div class="req-row' + (openOver ? " over" : "") + (state.reqHighlight === r.id ? " hi" : "") + '" data-id="' + esc(r.id) + '">' +
       '<span class="req-id">' + esc(r.id) + "</span>" +
+      (r.type === "incident" ? '<span class="req-tag">Инцидент</span>' : "") +
       '<div class="req-main"><strong>' + esc(r.title) + "</strong>" +
       '<span class="req-meta">' + who + " · " + esc(r.due) + "</span></div>" +
       badge +
@@ -1849,7 +1860,7 @@
     return (
       '<section class="view view-requests">' +
       '<div class="page-head"><div><h1>Обращения</h1>' +
-      "<p class=\"sub\">Два вида заявок — инциденты и обычные; режим отслеживания</p></div></div>" +
+      "<p class=\"sub\">Инциденты — отдельной строкой с тегом; остальные обращения — обычные заявки</p></div></div>" +
       '<div class="req-kpis">' +
       '<div class="kpi"><strong>' + open.length + "</strong><span>в работе</span></div>" +
       '<div class="kpi ok"><strong>' + closed + "</strong><span>закрыто сегодня</span></div>" +
@@ -1863,8 +1874,8 @@
         return '<button class="filter-chip' + (state.reqFilter === f.id ? " active" : "") +
           '" data-action="req-filter" data-filter="' + f.id + '">' + f.label + "</button>";
       }).join("") + "</div>" +
-      reqBlockHTML("Инциденты", visible.filter(function (r) { return r.type === "incident"; }), "подтверждённые сбои") +
-      reqBlockHTML("Обычные заявки", visible.filter(function (r) { return r.type === "regular"; }), "доступы, сбросы и необработанные сообщения") +
+      reqBlockHTML("Инциденты", visible.filter(function (r) { return r.type === "incident"; }), "помечены тегом") +
+      reqBlockHTML("Обращения", visible.filter(function (r) { return r.type !== "incident"; }), "обычные заявки") +
       "</div></div></section>"
     );
   }
@@ -2251,8 +2262,21 @@
     switch (action) {
       case "nav":
         state.view = el.dataset.view;
+        state.reqHighlight = null;
         render();
         break;
+
+      case "req-goto": {
+        const reqId = el.dataset.id;
+        state.panel = "duty";
+        state.view = "requests";
+        state.reqFilter = "all";
+        state.reqHighlight = reqId;
+        render();
+        const row = document.querySelector('.req-row[data-id="' + reqId + '"]');
+        if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+        break;
+      }
 
       case "req-filter":
         state.reqFilter = el.dataset.filter;
@@ -2508,9 +2532,9 @@
 
       case "template":
         if (!state.active) return;
-        state.active.notes = (state.active.notes ? state.active.notes.replace(/\s*$/, "") + "\n" : "") + "• " + el.dataset.text;
+        state.endComment = (state.endComment ? state.endComment.replace(/\s*$/, "") + "\n" : "") + "• " + el.dataset.text;
         {
-          const ta = $("#call-notes");
+          const ta = $("#end-comment");
           if (ta) {
             ta.value = state.active.notes;
             ta.focus();
