@@ -4673,3 +4673,46 @@ svg {
   .req-grid { grid-template-columns: 1fr; }
   .req-kpis { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* История звонков: комментарий и связанная заявка в строке */
+.h-comment {
+  display: block;
+  color: var(--muted-2);
+  font-size: 11px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.req-link {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  font-family: var(--mono);
+}
+.req-link:hover { color: var(--text); }
+
+/* Обращения: тег «Инцидент» и подсветка связанной заявки */
+.req-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.req-row.hi {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  animation: reqpulse 1.6s ease 2;
+}
+@keyframes reqpulse {
+  0% { background: var(--accent-soft); }
+  50% { background: var(--panel-2); }
+  100% { background: var(--accent-soft); }
+}
+
+/* Комментарий звонка фиксируется при завершении */
+.notes-hint .hint-text { margin: 0; color: var(--muted); font-size: 12.5px; }
