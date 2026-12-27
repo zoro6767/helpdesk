@@ -75,12 +75,13 @@ def create_call():
 
     db.execute(
         "INSERT INTO calls (id, employee_id, workplace_id, phone, direction,"
-        " priority, state, reason, category, channel, attempts, queued_at)"
-        " VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?)",
+        " priority, state, reason, category, channel, attempts, queued_at, request_id)"
+        " VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?)",
         (call_id, employee_id, data.get("workplaceId"), phone, direction,
          priority, str(data.get("reason", "")), str(data.get("category", "")),
          str(data.get("channel", "Телефония")),
-         int(data.get("attempts", 1) or 1), data.get("waitingSince") or _now_ms()),
+         int(data.get("attempts", 1) or 1), data.get("waitingSince") or _now_ms(),
+         data.get("requestId")),
     )
     db.commit()
     return jsonify({"id": call_id, "state": "queued"}), 201

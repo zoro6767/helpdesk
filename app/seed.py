@@ -83,16 +83,28 @@ def seed_database(conn, seed_path=None):
          for w in data.get("workplaces", [])],
     )
 
+    # Обращения в работу: инциденты и обычные заявки.
+    # Заполняются до calls: на requests ссылается calls.request_id.
+    cur.executemany(
+        "INSERT INTO requests (id, type, title, description, caller,"
+        " assignee, state, overdue, due_text) VALUES (?,?,?,?,?,?,?,?,?)",
+        [(r["id"], r.get("type", "incident"), r.get("title", ""),
+          r.get("description", ""), r.get("caller"), r.get("assignee"),
+          r.get("state", "new"), 1 if r.get("overdue") else 0,
+          r.get("due", ""))
+         for r in data.get("requests", [])],
+    )
+
     # Очередь: ещё не обработанные обращения
     queue = data.get("initialQueue", [])
     cur.executemany(
         "INSERT INTO calls (id, employee_id, phone, direction, priority, state,"
-        " reason, category, channel, attempts, queued_at)"
-        " VALUES (?, ?, ?, 'in', ?, 'queued', ?, ?, ?, ?, ?)",
+        " reason, category, channel, attempts, queued_at, request_id)"
+        " VALUES (?, ?, ?, 'in', ?, 'queued', ?, ?, ?, ?, ?, ?)",
         [(c["id"], c.get("employeeId"), c.get("phone", ""),
           c.get("priority", "middle"), c.get("reason", ""),
           c.get("category", ""), c.get("channel", "Телефония"),
-          c.get("attempts", 1), c.get("waitingSince"))
+          c.get("attempts", 1), c.get("waitingSince"), c.get("requestId"))
          for c in queue],
     )
 
@@ -109,14 +121,15 @@ def seed_database(conn, seed_path=None):
             "middle", state, h.get("reason", ""), h.get("category", ""),
             started, started + duration * 1000, duration, result,
             h.get("operator", ""), h.get("notes", ""), h.get("ticket", ""),
-            h.get("itiliumStatus", ""),
+            h.get("itiliumStatus", ""), h.get("requestId"),
         ))
         for article_id in h.get("kbUsed", []):
             kb_rows.append((h["id"], article_id))
     cur.executemany(
         "INSERT INTO calls (id, employee_id, phone, direction, priority, state,"
         " reason, category, queued_at, finished_at, duration, result, operator,"
-        " notes, ticket, itilium_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        " notes, ticket, itilium_status, request_id)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         hist_rows,
     )
     cur.executemany(
@@ -149,17 +162,6 @@ def seed_database(conn, seed_path=None):
         "INSERT INTO analytics_hourly (label, incoming, outgoing) VALUES (?,?,?)",
         [(x["label"], x.get("incoming", 0), x.get("outgoing", 0))
          for x in data.get("analyticsHourly", [])],
-    )
-
-    # Обращения в работу: инциденты и незарегистрированные
-    cur.executemany(
-        "INSERT INTO requests (id, type, title, description, caller,"
-        " assignee, state, overdue, due_text) VALUES (?,?,?,?,?,?,?,?,?)",
-        [(r["id"], r.get("type", "incident"), r.get("title", ""),
-          r.get("description", ""), r.get("caller"), r.get("assignee"),
-          r.get("state", "new"), 1 if r.get("overdue") else 0,
-          r.get("due", ""))
-         for r in data.get("requests", [])],
     )
 
     conn.commit()

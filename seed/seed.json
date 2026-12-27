@@ -540,13 +540,14 @@
  "initialQueue": [
   {
    "id": "c-1001",
+   "requestId": "REQ-1031",
    "employeeId": "e1",
    "phone": "+7 921 445-12-90",
    "reason": "Не подключается VPN — ошибка 809",
    "category": "VPN и доступ",
    "priority": "high",
    "channel": "телефон",
-   "waitingSince": 1796902480937,
+   "waitingSince": 1796902810975,
    "attempts": 2
   },
   {
@@ -559,18 +560,19 @@
    "channel": "телефон",
    "unknown": true,
    "workplaceMissing": true,
-   "waitingSince": 1796902272937,
+   "waitingSince": 1796902602975,
    "attempts": 1
   },
   {
    "id": "c-1003",
+   "requestId": "REQ-1038",
    "employeeId": "e3",
    "phone": "+7 903 551-04-18",
    "reason": "1С не запускается: «Не найден файл лицензии»",
    "category": "1С",
    "priority": "high",
    "channel": "телефон",
-   "waitingSince": 1796902067937,
+   "waitingSince": 1796902397975,
    "attempts": 1
   },
   {
@@ -582,7 +584,7 @@
    "priority": "low",
    "channel": "телефон",
    "workplaceMissing": true,
-   "waitingSince": 1796901922937,
+   "waitingSince": 1796902252975,
    "attempts": 1
   }
  ],
@@ -623,6 +625,7 @@
   },
   {
    "id": "h-903",
+   "requestId": "REQ-1038",
    "employeeId": "e7",
    "phone": "+7 903 224-90-71",
    "reason": "1С не запускается: «Не найден файл лицензии»",
@@ -873,7 +876,7 @@
    "line": "1 линия",
    "self": true,
    "status": "online",
-   "statusSince": 1796902372938,
+   "statusSince": 1796902702976,
    "statusReason": "",
    "callsToday": 14,
    "rating": 4.8,
@@ -885,7 +888,7 @@
    "name": "Дмитрий Орлов",
    "line": "2 линия · Сеть и VPN",
    "status": "busy",
-   "statusSince": 1796902252938,
+   "statusSince": 1796902582976,
    "statusReason": "",
    "callsToday": 9,
    "rating": 4.5,
@@ -894,7 +897,7 @@
     "caller": "Иванова Мария Сергеевна",
     "topic": "VPN — ошибка 809",
     "direction": "incoming",
-    "startedAt": 1796902252938
+    "startedAt": 1796902582976
    }
   },
   {
@@ -902,7 +905,7 @@
    "name": "Марина Белова",
    "line": "2 линия · 1С",
    "status": "busy",
-   "statusSince": 1796902552938,
+   "statusSince": 1796902882976,
    "statusReason": "",
    "callsToday": 11,
    "rating": 4.7,
@@ -911,7 +914,7 @@
     "caller": "Смирнова Ольга Викторовна",
     "topic": "1С — файл лицензии",
     "direction": "incoming",
-    "startedAt": 1796902552938
+    "startedAt": 1796902882976
    }
   },
   {
@@ -919,7 +922,7 @@
    "name": "Сергей Гусев",
    "line": "2 линия · Оборудование",
    "status": "online",
-   "statusSince": 1796902612938,
+   "statusSince": 1796902942976,
    "statusReason": "",
    "callsToday": 7,
    "rating": 4.2,
@@ -931,7 +934,7 @@
    "name": "Ольга Ким",
    "line": "2 линия · ИБ",
    "status": "pause",
-   "statusSince": 1796902012938,
+   "statusSince": 1796902342976,
    "statusReason": "Обед",
    "callsToday": 6,
    "rating": 4.9,
@@ -943,7 +946,7 @@
    "name": "Павел Ермаков",
    "line": "1 линия",
    "status": "busy",
-   "statusSince": 1796902432938,
+   "statusSince": 1796902762976,
    "statusReason": "",
    "callsToday": 16,
    "rating": 4.4,
@@ -952,7 +955,7 @@
     "caller": "Петров Алексей Николаевич",
     "topic": "Почта — внешние адреса",
     "direction": "incoming",
-    "startedAt": 1796902432938
+    "startedAt": 1796902762976
    }
   },
   {
@@ -960,7 +963,7 @@
    "name": "Елена Титова",
    "line": "1 линия",
    "status": "online",
-   "statusSince": 1796902672938,
+   "statusSince": 1796903002976,
    "statusReason": "",
    "callsToday": 12,
    "rating": 4.6,
@@ -972,7 +975,7 @@
    "name": "Игорь Савельев",
    "line": "1 линия",
    "status": "offline",
-   "statusSince": 1796895532938,
+   "statusSince": 1796895862976,
    "statusReason": "Смена завершена",
    "callsToday": 4,
    "rating": 4.1,
